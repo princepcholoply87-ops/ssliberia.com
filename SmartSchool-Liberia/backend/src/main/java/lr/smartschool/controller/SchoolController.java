@@ -1,0 +1,3 @@
+package lr.smartschool.controller;
+import lr.smartschool.entity.*; import lr.smartschool.repository.*; import org.springframework.web.bind.annotation.*; import org.springframework.security.access.prepost.PreAuthorize; import java.util.*;
+@RestController @RequestMapping("/api/schools") public class SchoolController { private final SchoolRepository repo; private final AuthServiceHelper helper; public SchoolController(SchoolRepository repo,AuthServiceHelper helper){this.repo=repo;this.helper=helper;} @GetMapping public List<School> all(){return repo.findAll();} @PostMapping @PreAuthorize("hasRole('SYSTEM_ADMIN')") public School create(@RequestBody School s){return repo.save(s);} @GetMapping("/mine") public School mine(){return helper.currentSchool();} }

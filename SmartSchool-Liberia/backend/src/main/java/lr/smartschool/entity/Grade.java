@@ -1,0 +1,4 @@
+package lr.smartschool.entity;
+import jakarta.persistence.*; import lombok.*; import java.time.LocalDateTime;
+@Entity @Table(name="grades") @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+public class Grade { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @ManyToOne(optional=false) private School school; @ManyToOne(optional=false) private Student student; @ManyToOne(optional=false) private Subject subject; @ManyToOne(optional=false) private ClassRoom classRoom; private String academicYear; private String term; private double assessment,assignment,quiz,midterm,exam,total; private String letterGrade,remark; @Enumerated(EnumType.STRING) private GradeStatus status=GradeStatus.DRAFT; private LocalDateTime createdAt,updatedAt; public enum GradeStatus{DRAFT,SUBMITTED,APPROVED,REJECTED} @PrePersist void c(){createdAt=updatedAt=LocalDateTime.now();} @PreUpdate void u(){updatedAt=LocalDateTime.now();} }

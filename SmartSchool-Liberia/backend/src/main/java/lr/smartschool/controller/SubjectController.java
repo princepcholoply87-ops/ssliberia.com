@@ -1,0 +1,3 @@
+package lr.smartschool.controller;
+import lr.smartschool.entity.*; import lr.smartschool.repository.*; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/subjects") public class SubjectController { private final SubjectRepository repo; private final AuthServiceHelper helper; public SubjectController(SubjectRepository repo,AuthServiceHelper helper){this.repo=repo;this.helper=helper;} @GetMapping public List<Subject> all(){return repo.findBySchoolId(helper.schoolId());} @PostMapping public Subject create(@RequestBody Subject s){s.setSchool(helper.currentSchool());return repo.save(s);} }

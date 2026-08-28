@@ -1,0 +1,3 @@
+package lr.smartschool.controller;
+import lr.smartschool.entity.*; import lr.smartschool.repository.UserRepository; import org.springframework.security.core.context.SecurityContextHolder; import org.springframework.stereotype.Component;
+@Component public class AuthServiceHelper { private final UserRepository users; public AuthServiceHelper(UserRepository users){this.users=users;} public User currentUser(){String name=SecurityContextHolder.getContext().getAuthentication().getName(); return users.findByUsername(name).orElseThrow();} public School currentSchool(){User u=currentUser(); if(u.getSchool()==null)throw new RuntimeException("No school assigned"); return u.getSchool();} public Long schoolId(){return currentSchool().getId();} }

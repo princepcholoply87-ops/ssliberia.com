@@ -1,0 +1,1 @@
+package lr.smartschool.repository; import lr.smartschool.entity.Grade; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface GradeRepository extends JpaRepository<Grade,Long>{ List<Grade> findBySchoolId(Long schoolId); List<Grade> findByStudentIdAndSchoolId(Long studentId,Long schoolId); }

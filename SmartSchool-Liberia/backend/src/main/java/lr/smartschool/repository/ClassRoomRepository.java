@@ -1,0 +1,1 @@
+package lr.smartschool.repository; import lr.smartschool.entity.ClassRoom; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface ClassRoomRepository extends JpaRepository<ClassRoom,Long>{ List<ClassRoom> findBySchoolId(Long schoolId); }

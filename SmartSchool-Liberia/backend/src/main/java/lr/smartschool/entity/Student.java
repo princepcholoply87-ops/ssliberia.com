@@ -1,0 +1,4 @@
+package lr.smartschool.entity;
+import jakarta.persistence.*; import lombok.*; import java.time.LocalDate;
+@Entity @Table(name="students",uniqueConstraints=@UniqueConstraint(columnNames={"school_id","studentId"})) @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+public class Student { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @ManyToOne(optional=false) private School school; @OneToOne private User user; @Column(nullable=false) private String studentId; @Column(nullable=false) private String firstName,lastName; private String middleName; @Enumerated(EnumType.STRING) private Gender gender; private LocalDate dateOfBirth; private String phone,address; private LocalDate admissionDate; @Enumerated(EnumType.STRING) private StudentStatus status=StudentStatus.ACTIVE; public enum Gender{MALE,FEMALE,OTHER} public enum StudentStatus{ACTIVE,GRADUATED,TRANSFERRED,WITHDRAWN} }
